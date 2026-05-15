@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Register your complaints online quickly and securely. Our platform ensures your concerns are heard and addressed." />
+  <title>Complaint Registration Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated background particles -->
+  <div class="bg-particles" aria-hidden="true">
+    <span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="logo">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm0 3a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm0 5c.552 0 1 .448 1 1v5a1 1 0 11-2 0v-5c0-.552.448-1 1-1z" fill="currentColor"/>
+          </svg>
+        </div>
+        <span class="logo-text">ComplaintHub</span>
+      </div>
+      <p class="header-tagline">Your voice matters. We listen.</p>
+    </header>
+
+    <!-- Main Card -->
+    <main class="main-content">
+      <div class="form-card" id="form-card">
+
+        <div class="card-header">
+          <h1 class="card-title">Register Your Complaint</h1>
+          <p class="card-subtitle">Fill in the details below and we'll ensure your complaint is addressed promptly.</p>
+        </div>
+
+        <!-- Inline Success Banner (hidden by default) -->
+        <div class="success-banner" id="success-banner" hidden aria-live="polite">
+          <div class="success-banner-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="success-banner-body">
+            <p class="success-banner-title">Complaint Submitted Successfully!</p>
+            <p class="success-banner-sub">Your Complaint ID: <strong id="complaint-id-display">—</strong></p>
+          </div>
+        </div>
+
+        <form id="complaint-form" class="complaint-form" novalidate>
+
+          <!-- Name -->
+          <div class="form-group" id="group-name">
+            <label for="name" class="form-label">
+              <span class="label-icon" aria-hidden="true">👤</span>
+              Full Name
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-input"
+                placeholder="e.g. Ahmed Khan"
+                autocomplete="name"
+                required
+              />
+              <span class="input-focus-border"></span>
+            </div>
+            <p class="field-error" id="error-name" role="alert"></p>
+          </div>
+
+          <!-- City -->
+          <div class="form-group" id="group-city">
+            <label for="city" class="form-label">
+              <span class="label-icon" aria-hidden="true">🏙️</span>
+              City
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="city"
+                name="city"
+                class="form-input"
+                placeholder="e.g. Karachi"
+                autocomplete="address-level2"
+                required
+              />
+              <span class="input-focus-border"></span>
+            </div>
+            <p class="field-error" id="error-city" role="alert"></p>
+          </div>
+
+          <!-- Mobile -->
+          <div class="form-group" id="group-mobile">
+            <label for="mobile" class="form-label">
+              <span class="label-icon" aria-hidden="true">📱</span>
+              Mobile Number
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="tel"
+                id="mobile"
+                name="mobile"
+                class="form-input"
+                placeholder="e.g. 03001234567"
+                autocomplete="tel"
+                required
+              />
+              <span class="input-focus-border"></span>
+            </div>
+            <p class="field-error" id="error-mobile" role="alert"></p>
+          </div>
+
+          <!-- Complaint -->
+          <div class="form-group" id="group-complaint">
+            <label for="complaint" class="form-label">
+              <span class="label-icon" aria-hidden="true">📝</span>
+              Complaint Details
+            </label>
+            <div class="input-wrapper">
+              <textarea
+                id="complaint"
+                name="complaint"
+                class="form-input form-textarea"
+                placeholder="Describe your complaint in detail..."
+                rows="5"
+                required
+              ></textarea>
+              <span class="input-focus-border"></span>
+            </div>
+            <div class="char-counter">
+              <span id="char-count">0</span> / 500 characters
+            </div>
+            <p class="field-error" id="error-complaint" role="alert"></p>
+          </div>
+
+          <!-- Follow-up Question (Dynamic) -->
+          <div class="form-group" id="group-followup" hidden>
+            <label for="followup-answer" class="form-label">
+              <span class="label-icon" aria-hidden="true">💡</span>
+              <span id="followup-question-text">Follow-up Question</span>
+            </label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="followup-answer"
+                name="followup-answer"
+                class="form-input"
+                placeholder="Your answer..."
+              />
+              <span class="input-focus-border"></span>
+            </div>
+            <p class="field-error" id="error-followup" role="alert"></p>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" id="submit-btn" class="submit-btn">
+            <span class="btn-text">Submit Complaint</span>
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="btn-loader" aria-hidden="true"></span>
+          </button>
+
+        </form>
+      </div>
+
+
+
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 ComplaintHub. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
